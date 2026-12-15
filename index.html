@@ -379,20 +379,6 @@
         opacity 0.22s ease;
     }
 
-    .filter-btn::after {
-      content: "";
-      position: absolute;
-      left: 12%;
-      right: 12%;
-      bottom: -1px;
-      height: 2px;
-      border-radius: 999px;
-      background: var(--hover-line);
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.28s var(--ease-smooth);
-    }
-
     .filter-btn:hover {
       opacity: 1 !important;
       background: var(--surface-hover);
@@ -478,19 +464,6 @@
         box-shadow 0.25s var(--ease-smooth);
     }
 
-    .theme-toggle-btn::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
-      background: var(--hover-line);
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.26s var(--ease-smooth);
-    }
-
     .theme-toggle-btn:hover {
       background: var(--surface-hover);
       border-color: var(--accent);
@@ -524,18 +497,6 @@
         filter 0.22s ease;
     }
 
-    .print-btn::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
-      background: linear-gradient(90deg, #fde68a, #ffffff, #7dd3fc);
-      transform: translateX(-100%);
-      transition: transform 0.34s var(--ease-smooth);
-    }
-
     .print-btn:hover {
       filter: brightness(1.08);
       border-color: rgba(255, 255, 255, 0.55);
@@ -548,6 +509,76 @@
     }
 
     .print-btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    /* ==================== UNIFIED BUTTON TRANSITION & HOVER ==================== */
+    .filter-btn,
+    .theme-toggle-btn,
+    .print-btn,
+    .lb-btn,
+    .back-to-top,
+    .contact-pill {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      cursor: pointer;
+      transition:
+        transform 0.22s var(--ease-smooth),
+        background-color 0.22s ease,
+        color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.25s var(--ease-smooth),
+        opacity 0.22s ease,
+        filter 0.22s ease;
+    }
+
+    .filter-btn::after,
+    .theme-toggle-btn::after,
+    .print-btn::after,
+    .lb-btn::after,
+    .back-to-top::after,
+    .contact-pill::after {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      bottom: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--hover-line);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.28s var(--ease-smooth);
+      pointer-events: none;
+    }
+
+    .filter-btn:hover,
+    .theme-toggle-btn:hover,
+    .print-btn:hover,
+    .lb-btn:hover,
+    .back-to-top:hover,
+    .contact-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px var(--hover-glow);
+    }
+
+    .filter-btn:hover::after,
+    .filter-btn.active::after,
+    .theme-toggle-btn:hover::after,
+    .print-btn:hover::after,
+    .lb-btn:hover::after,
+    .back-to-top:hover::after,
+    .contact-pill:hover::after {
+      transform: scaleX(1);
+    }
+
+    .filter-btn:active,
+    .theme-toggle-btn:active,
+    .print-btn:active,
+    .lb-btn:active,
+    .back-to-top:active,
+    .contact-pill:active {
       transform: translateY(0) scale(0.97);
     }
 
@@ -980,19 +1011,6 @@
       transition: transform 0.2s var(--ease-smooth), background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .lb-btn::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.25s var(--ease-smooth);
-    }
-
     .lb-btn:hover {
       background: rgba(56, 189, 248, 0.18);
       border-color: rgba(125, 211, 252, 0.5);
@@ -1058,9 +1076,6 @@
       .filter-btn::after,
       .theme-toggle-btn::after,
       .print-btn::after,
-      .lb-btn::after {
-        display: none !important;
-      }
       h1, .step-title, .kpi-num, .subtitle strong, .env-v, .shot-label, footer strong {
         color: #0f172a !important;
       }
@@ -1321,13 +1336,6 @@
     }
 
     /* Ripple wave on buttons */
-    .filter-btn,
-    .theme-toggle-btn,
-    .print-btn,
-    .lb-btn,
-    .back-to-top {
-      isolation: isolate;
-    }
 
     .btn-ripple {
       position: absolute;
@@ -1367,6 +1375,8 @@
 
     /* ==================== PROFILE & SKILLS SUMMARY ==================== */
     .profile-overview {
+      position: relative;
+      overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -1376,9 +1386,27 @@
       transition: transform 0.28s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), border-color 0.25s ease, background-color 0.25s ease;
     }
 
+    .profile-overview::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--hover-line);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.34s var(--ease-smooth);
+    }
+
     .profile-overview:hover {
+      transform: translateY(-2px);
       border-color: var(--accent-border);
       box-shadow: var(--shadow-lg);
+    }
+
+    .profile-overview:hover::before {
+      transform: scaleX(1);
     }
 
     .profile-grid {
@@ -1463,6 +1491,177 @@
       }
     }
 
+
+    /* ==================== HEADER CONTACT PILLS ==================== */
+    .hero-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.05rem;
+      align-items: center;
+    }
+
+    .contact-pill {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      background: rgba(15, 27, 46, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition:
+        transform 0.22s var(--ease-smooth),
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        color 0.22s ease,
+        box-shadow 0.25s var(--ease-smooth);
+    }
+
+    .contact-pill:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(125, 211, 252, 0.6);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px var(--hover-glow);
+    }
+
+    .contact-pill:hover::after {
+      transform: scaleX(1);
+    }
+
+    .contact-pill:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .contact-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ==================== ARCHITECTURE FLOW STRIP ==================== */
+    .flow-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2.1rem;
+      padding: 1.05rem 1.45rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.25rem;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .flow-strip {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flow-strip::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--hover-line);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.34s var(--ease-smooth);
+    }
+
+    .flow-strip:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .flow-strip:hover::before {
+      transform: scaleX(1);
+    }
+
+    .flow-node {
+      transition: transform 0.2s var(--ease-smooth), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .flow-node:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    .flow-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    body:not([data-theme="light"]) .flow-label {
+      color: var(--accent-bright);
+    }
+
+    .flow-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-body);
+    }
+
+    .flow-node {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.28rem 0.65rem;
+      border-radius: 7px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+    }
+
+    .flow-arrow {
+      color: var(--text-muted);
+      font-weight: 700;
+      user-select: none;
+    }
+
+    @media print {
+      .hero-contacts {
+        display: none !important;
+      }
+      .flow-strip {
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .flow-label {
+        color: #0369a1 !important;
+      }
+      .flow-node {
+        background: #f8fafc !important;
+        border-color: #cbd5e1 !important;
+        color: #0f172a !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1478,6 +1677,11 @@
           <p class="subtitle">
             Complete multi-module configuration, accounting setup, and end-to-end transaction execution for <strong>Ibad &amp; Company</strong> across General Ledger, Payables, Receivables, Cash Management, and Fixed Assets.
           </p>
+          <div class="hero-contacts" aria-label="Contact and Location">
+            <span class="contact-pill"><span class="contact-pill-dot"></span>Karachi, Pakistan</span>
+            <a class="contact-pill" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ibadshah57@gmail.com" target="_blank" rel="noopener noreferrer"><span class="contact-pill-dot"></span>ibadshah57@gmail.com</a>
+            <a class="contact-pill" href="https://www.linkedin.com/in/h-ibad-shah-2457b5285/" target="_blank" rel="noopener noreferrer"><span class="contact-pill-dot"></span>LinkedIn Profile</a>
+          </div>
         </div>
 
         <div class="env-badge-box">
@@ -1569,6 +1773,21 @@
       </div>
     </section>
 
+    <section class="flow-strip" id="architectureFlow" aria-label="End-to-End ERP Architecture Flow">
+      <span class="flow-label">End-to-End Flow</span>
+      <div class="flow-chain">
+        <span class="flow-node">COA &amp; Calendar</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-node">Primary Ledger (IBAD_PL)</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-node">Subledgers (AP &bull; AR &bull; CE &bull; FA)</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-node">SLA &amp; GL Posting</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-node">Reconciliation &amp; Reports</span>
+      </div>
+    </section>
+
     <div id="portfolioContainer"></div>
   </main>
 
@@ -1610,7 +1829,7 @@
         ],
         pills: ["Structure: IBAD_Segments", "Key Flexfield", "Segment Qualifiers"],
         shots: [
-          { file: "01-ibad-segments.png", label: "Key Flexfield Segments — IBAD_Segments" }
+          { file: 01-ibad-segments.png", label: "Key Flexfield Segments — IBAD_Segments" }
         ]
       },
       {
@@ -1627,7 +1846,7 @@
         ],
         pills: ["Calendar: IBAD_Calender", "Fiscal Periods", "Period Controls"],
         shots: [
-          { file: "02-ibad-calender.png", label: "Accounting Calendar Setup — IBAD_Calender" }
+          { file: 02-ibad-calender.png", label: "Accounting Calendar Setup — IBAD_Calender" }
         ]
       },
       {
@@ -1644,9 +1863,9 @@
         ],
         pills: ["Ledger: Ibad & Company Primary Ledger", "Accounting Setup Manager", "Profile Options", "Voucher Report"],
         shots: [
-          { file: "03-gl-setup-asm.png", label: "Accounting Setup Manager — Primary Ledger" },
-          { file: "04-gl-responsibility-profile.png", label: "GL Responsibility & Profile Assignment" },
-          { file: "05-gl-voucher-report.png", label: "General Ledger Voucher Report" }
+          { file: 03-gl-setup-asm.png", label: "Accounting Setup Manager — Primary Ledger" },
+          { file: 04-gl-responsibility-profile.png", label: "GL Responsibility & Profile Assignment" },
+          { file: 05-gl-voucher-report.png", label: "General Ledger Voucher Report" }
         ]
       },
       {
@@ -1663,9 +1882,9 @@
         ],
         pills: ["Operating Unit: Ibad OU", "Financials Options", "Payables System Setup", "Payables Options"],
         shots: [
-          { file: "06-ap-financials-options.png", label: "AP Financials Options" },
-          { file: "07-ap-system-setup.png", label: "Payables System Setup" },
-          { file: "08-ap-payables-options.png", label: "Payables Options" }
+          { file: 06-ap-financials-options.png", label: "AP Financials Options" },
+          { file: 07-ap-system-setup.png", label: "Payables System Setup" },
+          { file: 08-ap-payables-options.png", label: "Payables Options" }
         ]
       },
       {
@@ -1682,9 +1901,9 @@
         ],
         pills: ["Transaction Type: Ibad Invoice", "Receivable: 1120", "Revenue: 4100", "Receipt Class & Remittance Bank"],
         shots: [
-          { file: "09-ar-transaction-type.png", label: "AR Transaction Type — Ibad Invoice" },
-          { file: "10-ar-receipt-class.png", label: "AR Receipt Class Configuration" },
-          { file: "11-ar-remittance-bank.png", label: "Remittance Bank Account Linkage" }
+          { file: 09-ar-transaction-type.png", label: "AR Transaction Type — Ibad Invoice" },
+          { file: 10-ar-receipt-class.png", label: "AR Receipt Class Configuration" },
+          { file: 11-ar-remittance-bank.png", label: "Remittance Bank Account Linkage" }
         ]
       },
       {
@@ -1701,9 +1920,9 @@
         ],
         pills: ["Bank: Ibad Bank Limited (IBL)", "Branch: SMCHS", "Account: Ibad CO USD", "Payment Document"],
         shots: [
-          { file: "12-ce-bank-branch.png", label: "Bank & Branch Setup — SMCHS (IBL)" },
-          { file: "13-ce-bank-account.png", label: "Internal Bank Account — Ibad CO USD" },
-          { file: "14-ce-payment-document.png", label: "Payables Payment Document Setup" }
+          { file: 12-ce-bank-branch.png", label: "Bank & Branch Setup — SMCHS (IBL)" },
+          { file: 13-ce-bank-account.png", label: "Internal Bank Account — Ibad CO USD" },
+          { file: 14-ce-payment-document.png", label: "Payables Payment Document Setup" }
         ]
       },
       {
@@ -1720,9 +1939,9 @@
         ],
         pills: ["Corporate Book: IBAD_FA_BOOK", "Calendar: IBAD_FA_CAL", "Category: 7-DELIEVERY TRUCK", "Prorate: IBAD_PRORA"],
         shots: [
-          { file: "15-fa-book-controls.png", label: "Book Controls — IBAD_FA_BOOK" },
-          { file: "16-fa-asset-categories.png", label: "Asset Categories — 7-DELIEVERY TRUCK" },
-          { file: "17-fa-prorate-conventions.png", label: "Prorate Conventions — IBAD_PRORA" }
+          { file: 15-fa-book-controls.png", label: "Book Controls — IBAD_FA_BOOK" },
+          { file: 16-fa-asset-categories.png", label: "Asset Categories — 7-DELIEVERY TRUCK" },
+          { file: 17-fa-prorate-conventions.png", label: "Prorate Conventions — IBAD_PRORA" }
         ]
       },
       {
@@ -1739,9 +1958,9 @@
         ],
         pills: ["Invoice: IBAD-CO-INV-02", "Supplier: #100014 (IBAD_GSK)", "Amount: 1,000.00 USD", "Accounted: Yes", "Paid: 08-DEC-2026"],
         shots: [
-          { file: "18-ap-invoice-general.png", label: "Invoices Workbench — IBAD-CO-INV-02" },
-          { file: "19-ap-invoice-lines.png", label: "Invoice Lines — Item & Distribution" },
-          { file: "20-ap-payments-workbench.png", label: "Payments Workbench — Quick Settlement" }
+          { file: 18-ap-invoice-general.png", label: "Invoices Workbench — IBAD-CO-INV-02" },
+          { file: 19-ap-invoice-lines.png", label: "Invoice Lines — Item & Distribution" },
+          { file: 20-ap-payments-workbench.png", label: "Payments Workbench — Quick Settlement" }
         ]
       },
       {
@@ -1758,12 +1977,12 @@
         ],
         pills: ["Batch: IBAD_REC_BATCH", "Journal: IBAD_REC_JRNL", "Accounts: 5110, 4100, 3100", "Amount: 2,000.00 USD", "Req: 7511969 & 7511750"],
         shots: [
-          { file: "21-gl-recurring-formula.png", label: "Define Recurring Journal Formula" },
-          { file: "22-gl-recurring-lines.png", label: "Recurring Journal Formula Lines" },
-          { file: "23-gl-recurring-generate-nov26.png", label: "Generate Recurring Journals — NOV-26" },
-          { file: "24-gl-recurring-posted-nov26.png", label: "Enter Journals — NOV-26 Posted" },
-          { file: "25-gl-recurring-execution-report.png", label: "Execution Report — NOV-26 (Req 7511969)" },
-          { file: "26-gl-recurring-execution-report-dec26.png", label: "Execution Report — DEC-26 (Req 7511750)" }
+          { file: 21-gl-recurring-formula.png", label: "Define Recurring Journal Formula" },
+          { file: 22-gl-recurring-lines.png", label: "Recurring Journal Formula Lines" },
+          { file: 23-gl-recurring-generate-nov26.png", label: "Generate Recurring Journals — NOV-26" },
+          { file: 24-gl-recurring-posted-nov26.png", label: "Enter Journals — NOV-26 Posted" },
+          { file: 25-gl-recurring-execution-report.png", label: "Execution Report — NOV-26 (Req 7511969)" },
+          { file: 26-gl-recurring-execution-report-dec26.png", label: "Execution Report — DEC-26 (Req 7511750)" }
         ]
       },
       {
@@ -1780,14 +1999,14 @@
         ],
         pills: ["Asset: #118733 (Delivery Truck 01)", "Cost: 100,000.00 USD (STL 5 Yrs)", "Addition #220762 • Transfer #220763", "Retirement #220766 (Processed)", "Request ID: 7512010"],
         shots: [
-          { file: "27-fa-asset-workbench.png", label: "Assets Workbench — Asset #118733" },
-          { file: "28-fa-books-setup.png", label: "Books Form — IBAD_FA_BOOK Setup" },
-          { file: "29-fa-financial-inquiry.png", label: "View Financial Information — 118733" },
-          { file: "30-fa-run-depreciation.png", label: "Run Depreciation — Period 01FEB26-27" },
-          { file: "31-fa-transaction-history.png", label: "Transaction History (#220762, #220763, #220766)" },
-          { file: "32-fa-retirement-detail.png", label: "Full Retirement Detail — Ref #220766" },
-          { file: "33-fa-concurrent-request.png", label: "Concurrent Request — ID 7512010 (Normal)" },
-          { file: "34-fa-retirements-report.png", label: "Retirements Execution Report — 7512010" }
+          { file: 27-fa-asset-workbench.png", label: "Assets Workbench — Asset #118733" },
+          { file: 28-fa-books-setup.png", label: "Books Form — IBAD_FA_BOOK Setup" },
+          { file: 29-fa-financial-inquiry.png", label: "View Financial Information — 118733" },
+          { file: 30-fa-run-depreciation.png", label: "Run Depreciation — Period 01FEB26-27" },
+          { file: 31-fa-transaction-history.png", label: "Transaction History (#220762, #220763, #220766)" },
+          { file: 32-fa-retirement-detail.png", label: "Full Retirement Detail — Ref #220766" },
+          { file: 33-fa-concurrent-request.png", label: "Concurrent Request — ID 7512010 (Normal)" },
+          { file: 34-fa-retirements-report.png", label: "Retirements Execution Report — 7512010" }
         ]
       }
     ];
@@ -1969,6 +2188,39 @@
 
     function scrollToTop() {
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+
+    function bindShotTilt() {
+      document.querySelectorAll(".shot-card").forEach(card => {
+        card.addEventListener("mousemove", e => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `translateY(-5px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+
+    function bindButtonRipples() {
+      document.querySelectorAll("button, .contact-pill").forEach(btn => {
+        if (btn.dataset.rippleBound) return;
+        btn.dataset.rippleBound = "1";
+        btn.addEventListener("click", e => {
+          const rect = btn.getBoundingClientRect();
+          const ripple = document.createElement("span");
+          ripple.className = "btn-ripple";
+          const size = Math.max(rect.width, rect.height);
+          ripple.style.width = ripple.style.height = size + "px";
+          ripple.style.left = (e.clientX - rect.left - size / 2) + "px";
+          ripple.style.top = (e.clientY - rect.top - size / 2) + "px";
+          btn.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 580);
+        });
+      });
     }
 
     function bindCardSpotlight() {
