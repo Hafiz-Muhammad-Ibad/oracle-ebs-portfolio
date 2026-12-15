@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hafiz Muhammad Ibad | Oracle EBS R12 Financials Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Default: Executive Tech Dark (Slate / Midnight Navy) */
+      --bg: #070d19;
+      --bg-elevated: #0c1526;
+      --surface: #0f1b2e;
+      --surface-alt: #132238;
+      --surface-hover: #172943;
+      --navy-950: #050a14;
+      --navy-900: #091324;
+      --navy-800: #10203a;
+      --navy-700: #193154;
+      --accent: #38bdf8;
+      --accent-bright: #7dd3fc;
+      --accent-indigo: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.28);
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(52, 211, 153, 0.28);
+      --gold: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.11);
+      --gold-border: rgba(251, 191, 36, 0.28);
+      --text-main: #f1f5f9;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --hover-line: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #34d399 100%);
+      --hover-glow: rgba(56, 189, 248, 0.25);
+      --shadow-sm: 0 2px 8px rgba(2, 6, 23, 0.45);
+      --shadow-md: 0 14px 32px -8px rgba(2, 6, 23, 0.72), 0 4px 12px -4px rgba(2, 6, 23, 0.5);
+      --shadow-lg: 0 24px 48px -12px rgba(2, 6, 23, 0.88), 0 0 0 1px rgba(56, 189, 248, 0.16);
+      --header-bg:
+        radial-gradient(circle at 82% 16%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(129, 140, 248, 0.12) 0%, transparent 50%),
+        linear-gradient(160deg, #0d1b31 0%, #070e1c 68%, #050a14 100%);
+      --body-bg-img:
+        radial-gradient(ellipse 85% 45% at 50% -8%, rgba(56, 189, 248, 0.11), transparent 70%),
+        radial-gradient(circle at 88% 22%, rgba(129, 140, 248, 0.07), transparent 45%);
+      --bar-bg: rgba(7, 13, 25, 0.88);
+      --thumb-bg: #08101e;
+      --lb-backdrop: rgba(3, 7, 15, 0.92);
+      --lb-img-bg: #050a14;
+      --footer-bg: #050a14;
+      --radius: 14px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Clean Light / Executive Corporate Theme */
+    body[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elevated: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --navy-950: #0b192c;
+      --navy-900: #0f172a;
+      --navy-800: #132844;
+      --navy-700: #1e3a5f;
+      --accent: #0284c7;
+      --accent-bright: #93c5fd;
+      --accent-indigo: #4f46e5;
+      --accent-soft: #e0f2fe;
+      --accent-border: #7dd3fc;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #6ee7b7;
+      --gold: #d97706;
+      --gold-soft: #fffbeb;
+      --gold-border: #fde68a;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --hover-line: linear-gradient(90deg, #0284c7 0%, #4f46e5 55%, #059669 100%);
+      --hover-glow: rgba(2, 132, 199, 0.22);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 42px -10px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(2, 132, 199, 0.15);
+      --header-bg:
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+        linear-gradient(155deg, #132844 0%, #0b192c 68%, #07111f 100%);
+      --body-bg-img:
+        radial-gradient(ellipse 85% 40% at 50% -6%, rgba(2, 132, 199, 0.06), transparent 70%);
+      --bar-bg: rgba(255, 255, 255, 0.92);
+      --thumb-bg: #f1f5f9;
+      --lb-backdrop: rgba(11, 25, 44, 0.9);
+      --lb-img-bg: #0f172a;
+      --footer-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--body-bg-img);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      transition: background-color 0.28s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* ==================== HEADER / HERO ==================== */
+    header {
+      position: relative;
+      background: var(--header-bg);
+      color: #ffffff;
+      padding: 3.3rem 1.5rem 2.85rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), #38bdf8, transparent);
+      opacity: 0.85;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.75rem;
+    }
+
+    .hero-main {
+      flex: 1 1 560px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      color: #e0f2fe;
+      padding: 0.36rem 0.92rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.65px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+    }
+
+    h1 {
+      font-size: clamp(1.95rem, 3.6vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 0.55rem;
+      color: #ffffff;
+    }
+
+    .role-line {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: #93c5fd;
+      margin-bottom: 0.85rem;
+    }
+
+    .subtitle {
+      font-size: 0.97rem;
+      color: #cbd5e1;
+      max-width: 720px;
+      line-height: 1.68;
+    }
+
+    .subtitle strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .env-badge-box {
+      position: relative;
+      overflow: hidden;
+      background: rgba(15, 27, 46, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      min-width: 270px;
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+      transition: transform 0.28s var(--ease-smooth), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+
+    .env-badge-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.32s var(--ease-smooth);
+    }
+
+    .env-badge-box:hover {
+      transform: translateY(-2px);
+      border-color: rgba(125, 211, 252, 0.45);
+      box-shadow: 0 14px 28px rgba(2, 6, 23, 0.45);
+    }
+
+    .env-badge-box:hover::before {
+      transform: scaleX(1);
+    }
+
+    .env-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.25rem;
+      font-size: 0.82rem;
+      padding: 0.32rem 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .env-row:last-child {
+      border-bottom: none;
+    }
+
+    .env-k {
+      color: #94a3b8;
+    }
+
+    .env-v {
+      font-family: "JetBrains Mono", monospace;
+      color: #f8fafc;
+      font-weight: 500;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1rem;
+      margin-top: 2.1rem;
+    }
+
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(15, 27, 46, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      transition: transform 0.26s var(--ease-smooth), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.32s var(--ease-smooth);
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      background: rgba(19, 34, 56, 0.92);
+      border-color: rgba(125, 211, 252, 0.42);
+      box-shadow: 0 12px 24px -10px rgba(2, 6, 23, 0.55);
+    }
+
+    .kpi-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .kpi-num {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: block;
+      margin-bottom: 0.15rem;
+      letter-spacing: -0.015em;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    /* ==================== STICKY NAVBAR / CONTROLS ==================== */
+    .controls-bar {
+      background: var(--bar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-strong);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0.85rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .controls-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .filter-group:hover .filter-btn:not(:hover):not(.active) {
+      opacity: 0.68;
+    }
+
+    .filter-btn {
+      position: relative;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-body);
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      overflow: visible;
+      transition:
+        transform 0.22s var(--ease-smooth),
+        background-color 0.22s ease,
+        color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.25s var(--ease-smooth),
+        opacity 0.22s ease;
+    }
+
+    .filter-btn:hover {
+      opacity: 1 !important;
+      background: var(--surface-hover);
+      color: var(--text-main);
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px -6px var(--hover-glow);
+    }
+
+    .filter-btn:hover::after,
+    .filter-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    .filter-btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .filter-btn.active {
+      background: var(--navy-800);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px -6px var(--hover-glow);
+    }
+
+    .filter-btn.active:hover {
+      background: var(--navy-700);
+      color: #ffffff;
+    }
+
+    .right-tools {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      padding: 0.46rem 0.92rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      width: 220px;
+      color: var(--text-main);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.25s var(--ease-smooth);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-alt);
+    }
+
+    .search-input:focus {
+      background: var(--bg-elevated);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .theme-toggle-btn {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      padding: 0.46rem 0.92rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      transition:
+        transform 0.22s var(--ease-smooth),
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.25s var(--ease-smooth);
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px -6px var(--hover-glow);
+    }
+
+    .theme-toggle-btn:hover::after {
+      transform: scaleX(1);
+    }
+
+    .theme-toggle-btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .print-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 0.48rem 1.02rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        transform 0.22s var(--ease-smooth),
+        border-color 0.22s ease,
+        box-shadow 0.25s var(--ease-smooth),
+        filter 0.22s ease;
+    }
+
+    .print-btn:hover {
+      filter: brightness(1.08);
+      border-color: rgba(255, 255, 255, 0.55);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.5);
+    }
+
+    .print-btn:hover::after {
+      transform: translateX(0);
+    }
+
+    .print-btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    /* ==================== UNIFIED BUTTON TRANSITION & HOVER ==================== */
+    .filter-btn,
+    .theme-toggle-btn,
+    .print-btn,
+    .lb-btn,
+    .back-to-top,
+    .contact-pill {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      cursor: pointer;
+      transition:
+        transform 0.22s var(--ease-smooth),
+        background-color 0.22s ease,
+        color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.25s var(--ease-smooth),
+        opacity 0.22s ease,
+        filter 0.22s ease;
+    }
+
+    .filter-btn::after,
+    .theme-toggle-btn::after,
+    .print-btn::after,
+    .lb-btn::after,
+    .back-to-top::after,
+    .contact-pill::after {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      bottom: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--hover-line);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.28s var(--ease-smooth);
+      pointer-events: none;
+    }
+
+    .filter-btn:hover,
+    .theme-toggle-btn:hover,
+    .print-btn:hover,
+    .lb-btn:hover,
+    .back-to-top:hover,
+    .contact-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px var(--hover-glow);
+    }
+
+    .filter-btn:hover::after,
+    .filter-btn.active::after,
+    .theme-toggle-btn:hover::after,
+    .print-btn:hover::after,
+    .lb-btn:hover::after,
+    .back-to-top:hover::after,
+    .contact-pill:hover::after {
+      transform: scaleX(1);
+    }
+
+    .filter-btn:active,
+    .theme-toggle-btn:active,
+    .print-btn:active,
+    .lb-btn:active,
+    .back-to-top:active,
+    .contact-pill:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    /* ==================== MAIN & WORKFLOW STEP CARDS ==================== */
+    main {
+      padding: 2.2rem 1.5rem 4.5rem;
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.55rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .step-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 2.2rem;
+      overflow: hidden;
+      transition:
+        transform 0.28s var(--ease-smooth),
+        box-shadow 0.3s var(--ease-smooth),
+        border-color 0.25s ease,
+        background-color 0.25s ease;
+    }
+
+    .step-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: var(--hover-line);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.34s var(--ease-smooth);
+      z-index: 3;
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .step-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .step-header {
+      padding: 1.35rem 1.6rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface-alt);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .step-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .step-num {
+      background: var(--navy-950);
+      color: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+      font-size: 0.88rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-bottom: 2px solid var(--gold);
+      transition: transform 0.24s var(--ease-smooth), border-color 0.22s ease, box-shadow 0.24s ease;
+    }
+
+    .step-card:hover .step-num {
+      transform: scale(1.06);
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px var(--hover-glow);
+    }
+
+    .step-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .step-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.16rem;
+    }
+
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .module-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+    }
+
+    body:not([data-theme="light"]) .module-tag {
+      color: var(--accent-bright);
+    }
+
+    .status-tag {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+    }
+
+    .step-body {
+      padding: 1.5rem 1.6rem;
+    }
+
+    .outcome-banner {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-left: 3.5px solid var(--gold);
+      padding: 0.78rem 1.05rem;
+      border-radius: 0 9px 9px 0;
+      font-size: 0.9rem;
+      color: var(--text-body);
+      margin-bottom: 1.15rem;
+    }
+
+    body[data-theme="light"] .outcome-banner {
+      color: #78350f;
+    }
+
+    body[data-theme="light"] .outcome-banner strong {
+      color: #92400e;
+    }
+
+    body:not([data-theme="light"]) .outcome-banner {
+      color: #fde68a;
+    }
+
+    body:not([data-theme="light"]) .outcome-banner strong {
+      color: #ffffff;
+    }
+
+    .deliverables-list {
+      margin: 0 0 1.25rem 1.25rem;
+      color: var(--text-body);
+      font-size: 0.93rem;
+    }
+
+    .deliverables-list li {
+      margin-bottom: 0.38rem;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pill {
+      position: relative;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-body);
+      font-size: 0.77rem;
+      font-weight: 500;
+      padding: 0.28rem 0.68rem;
+      border-radius: 6px;
+      font-family: "JetBrains Mono", monospace;
+      transition: transform 0.2s var(--ease-smooth), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    /* ==================== SCREENSHOT GRID & CARDS ==================== */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.05rem;
+    }
+
+    .shots-grid:hover .shot-card:not(:hover) {
+      opacity: 0.68;
+      transform: scale(0.99);
+    }
+
+    .shot-card {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition:
+        transform 0.28s var(--ease-smooth),
+        box-shadow 0.3s var(--ease-smooth),
+        border-color 0.24s ease,
+        opacity 0.25s ease,
+        background-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--hover-line);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease-smooth);
+      z-index: 4;
+    }
+
+    .shot-card:hover {
+      opacity: 1 !important;
+      border-color: var(--accent);
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: var(--shadow-md);
+    }
+
+    .shot-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .shot-card:active {
+      transform: translateY(-2px) scale(0.99);
+    }
+
+    .shot-thumb-wrap {
+      height: 158px;
+      background: var(--thumb-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .shot-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      transition: transform 0.35s var(--ease-smooth);
+    }
+
+    .shot-card:hover .shot-thumb-wrap img {
+      transform: scale(1.05);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(5, 10, 20, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-smooth);
+      z-index: 2;
+    }
+
+    .shot-card:hover .zoom-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .shot-caption {
+      position: relative;
+      padding: 0.75rem 0.88rem;
+      background: var(--surface);
+      transition: background-color 0.22s ease;
+    }
+
+    .shot-caption::after {
+      content: "";
+      position: absolute;
+      left: 0.88rem;
+      right: 0.88rem;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--hover-line);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.28s var(--ease-smooth);
+    }
+
+    .shot-card:hover .shot-caption {
+      background: var(--surface-hover);
+    }
+
+    .shot-card:hover .shot-caption::after {
+      transform: scaleX(1);
+    }
+
+    .shot-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 0.22rem;
+    }
+
+    .shot-file {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    /* ==================== LIGHTBOX ==================== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--lb-backdrop);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+
+    .lightbox.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-content {
+      max-width: 1100px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.78);
+      transform: scale(0.96);
+      transition: transform 0.28s var(--ease-smooth);
+    }
+
+    .lightbox.open .lightbox-content {
+      transform: scale(1);
+    }
+
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.25rem;
+      background: var(--navy-950);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      color: #ffffff;
+    }
+
+    .lightbox-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .lightbox-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .lb-btn {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      padding: 0.36rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: transform 0.2s var(--ease-smooth), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lb-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(125, 211, 252, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .lb-btn:hover::after {
+      transform: scaleX(1);
+    }
+
+    .lb-btn:active {
+      transform: translateY(0) scale(0.96);
+    }
+
+    .lightbox-img-box {
+      background: var(--lb-img-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 80vh;
+      overflow: auto;
+      padding: 1rem;
+    }
+
+    .lightbox-img-box img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: 4px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: transform 0.25s var(--ease-smooth);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      background: var(--footer-bg);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    footer strong {
+      color: var(--text-main);
+    }
+
+    /* Clean Light Executive Print / PDF Output */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      header {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border-bottom: 2px solid #0f172a !important;
+        padding: 1.5rem 0 1.2rem !important;
+      }
+      header::after,
+      .step-card::before,
+      .shot-card::before,
+      .shot-caption::after,
+      .filter-btn::after,
+      .theme-toggle-btn::after,
+      .print-btn::after,
+      h1, .step-title, .kpi-num, .subtitle strong, .env-v, .shot-label, footer strong {
+        color: #0f172a !important;
+      }
+      .role-line {
+        color: #0369a1 !important;
+      }
+      .subtitle, .step-sub, .deliverables-list, .kpi-label, .env-k, .shot-file, .stats-strip, footer {
+        color: #334155 !important;
+      }
+      .eyebrow {
+        background: #f1f5f9 !important;
+        border-color: #cbd5e1 !important;
+        color: #0f172a !important;
+      }
+      .env-badge-box, .kpi-card, .step-card, .shot-card, .shot-caption, footer {
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .step-header {
+        background: #f8fafc !important;
+        border-bottom-color: #cbd5e1 !important;
+      }
+      .step-num {
+        background: #0f172a !important;
+        color: #ffffff !important;
+        border-color: #0f172a !important;
+      }
+      .outcome-banner {
+        background: #fffbeb !important;
+        border-color: #fcd34d !important;
+        border-left-color: #d97706 !important;
+        color: #78350f !important;
+      }
+      .outcome-banner strong {
+        color: #92400e !important;
+      }
+      .pill {
+        background: #f1f5f9 !important;
+        border-color: #cbd5e1 !important;
+        color: #0f172a !important;
+      }
+      .module-tag {
+        background: #e0f2fe !important;
+        border-color: #7dd3fc !important;
+        color: #0369a1 !important;
+      }
+      .status-tag {
+        background: #ecfdf5 !important;
+        border-color: #6ee7b7 !important;
+        color: #047857 !important;
+      }
+      .shot-thumb-wrap {
+        background: #f8fafc !important;
+        border-bottom-color: #cbd5e1 !important;
+      }
+      .controls-bar, .theme-toggle-btn, .print-btn, .zoom-hint, .lightbox {
+        display: none !important;
+      }
+      .step-card {
+        break-inside: avoid;
+        margin-bottom: 1.4rem !important;
+      }
+    }
+
+    /* ==================== EXTRA POLISH EFFECTS ==================== */
+    /* Top scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #34d399 100%);
+      z-index: 120;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* Card entrance animation */
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .step-card.anim-in {
+      animation: cardEnter 0.42s var(--ease-smooth) both;
+    }
+
+    /* Subtle spotlight glow on cards tracking cursor */
+    .step-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        520px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(56, 189, 248, 0.07),
+        transparent 55%
+      );
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .step-card:hover::after {
+      opacity: 1;
+    }
+
+    .step-header,
+    .step-body {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Shimmer sweep across primary PDF button */
+    .print-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.24) 50%,
+        transparent 100%
+      );
+      transform: skewX(-18deg);
+      transition: left 0.55s var(--ease-smooth);
+      pointer-events: none;
+    }
+
+    .print-btn:hover::before {
+      left: 130%;
+    }
+
+    /* Back-to-top floating button */
+    .back-to-top {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      z-index: 80;
+      transition:
+        opacity 0.24s ease,
+        transform 0.26s var(--ease-smooth),
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.24s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px -6px var(--hover-glow);
+    }
+
+    .back-to-top:active {
+      transform: translateY(0) scale(0.96);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      .scroll-progress,
+      .back-to-top,
+      .step-card::after,
+      .print-btn::before {
+        display: none !important;
+      }
+    }
+
+
+    /* ==================== V4 INTERACTIVE POLISH ==================== */
+    /* Ambient grid & subtle scanline texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 35%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 35%, transparent 90%);
+    }
+
+    body[data-theme="light"]::before {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    }
+
+    .scroll-progress,
+    header,
+    .controls-bar,
+    main,
+    footer,
+    .back-to-top {
+      position: relative;
+      z-index: 1;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      z-index: 120;
+    }
+
+    .back-to-top {
+      position: fixed;
+      z-index: 80;
+    }
+
+    /* 3D tilt & smooth lift on screenshot cards */
+    .shot-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Ripple wave on buttons */
+
+    .btn-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      transform: scale(0);
+      animation: rippleBurst 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @keyframes rippleBurst {
+      to {
+        transform: scale(3.4);
+        opacity: 0;
+      }
+    }
+
+    /* Subtle pulse badge on active filter */
+    .filter-btn.active {
+      animation: activePop 0.26s var(--ease-smooth);
+    }
+
+    @keyframes activePop {
+      0% { transform: scale(0.96); }
+      65% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    @media print {
+      body::before,
+      .btn-ripple {
+        display: none !important;
+      }
+    }
+
+
+    /* ==================== PROFILE & SKILLS SUMMARY ==================== */
+    .profile-overview {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.9rem;
+      padding: 1.45rem 1.6rem;
+      transition: transform 0.28s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .profile-overview::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--hover-line);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.34s var(--ease-smooth);
+    }
+
+    .profile-overview:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .profile-overview:hover::before {
+      transform: scaleX(1);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .profile-heading {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+
+    body:not([data-theme="light"]) .profile-heading {
+      color: var(--accent-bright);
+    }
+
+    .profile-bio {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .skills-matrix {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.2rem;
+    }
+
+    .skill-badge {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.3rem 0.7rem;
+      border-radius: 7px;
+      transition: transform 0.2s var(--ease-smooth), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .skill-badge:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .focus-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+
+    .focus-list li::before {
+      content: "▸ ";
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    @media print {
+      .profile-overview {
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .profile-heading {
+        color: #0369a1 !important;
+      }
+      .profile-bio, .focus-list, .skill-badge {
+        color: #0f172a !important;
+        background: #f8fafc !important;
+        border-color: #cbd5e1 !important;
+      }
+    }
+
+
+    /* ==================== HEADER CONTACT PILLS ==================== */
+    .hero-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.05rem;
+      align-items: center;
+    }
+
+    .contact-pill {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      background: rgba(15, 27, 46, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition:
+        transform 0.22s var(--ease-smooth),
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        color 0.22s ease,
+        box-shadow 0.25s var(--ease-smooth);
+    }
+
+    .contact-pill:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(125, 211, 252, 0.6);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px var(--hover-glow);
+    }
+
+    .contact-pill:hover::after {
+      transform: scaleX(1);
+    }
+
+    .contact-pill:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .contact-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ==================== ARCHITECTURE FLOW STRIP ==================== */
+    .flow-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2.1rem;
+      padding: 1.05rem 1.45rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.25rem;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .flow-strip {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flow-strip::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--hover-line);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.34s var(--ease-smooth);
+    }
+
+    .flow-strip:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .flow-strip:hover::before {
+      transform: scaleX(1);
+    }
+
+    .flow-node {
+      transition: transform 0.2s var(--ease-smooth), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .flow-node:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    .flow-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    body:not([data-theme="light"]) .flow-label {
+      color: var(--accent-bright);
+    }
+
+    .flow-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-body);
+    }
+
+    .flow-node {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.28rem 0.65rem;
+      border-radius: 7px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+    }
+
+    .flow-arrow {
+      color: var(--text-muted);
+      font-weight: 700;
+      user-select: none;
+    }
+
+    @media print {
+      .hero-contacts {
+        display: none !important;
+      }
+      .flow-strip {
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .flow-label {
+        color: #0369a1 !important;
+      }
+      .flow-node {
+        background: #f8fafc !important;
+        border-color: #cbd5e1 !important;
+        color: #0f172a !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header>
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-main">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Oracle E-Business Suite R12 • Functional Financials Portfolio</span>
+          <h1>Hafiz Muhammad Ibad</h1>
+          <div class="role-line">Oracle EBS Financials Consultant &amp; ERP Operations Specialist</div>
+          <p class="subtitle">
+            Complete multi-module configuration, accounting setup, and end-to-end transaction execution for <strong>Ibad &amp; Company</strong> across General Ledger, Payables, Receivables, Cash Management, and Fixed Assets.
+          </p>
+          <div class="hero-contacts" aria-label="Contact and Location">
+            <span class="contact-pill"><span class="contact-pill-dot"></span>Karachi, Pakistan</span>
+            <a class="contact-pill" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ibadshah57@gmail.com" target="_blank" rel="noopener noreferrer"><span class="contact-pill-dot"></span>ibadshah57@gmail.com</a>
+            <a class="contact-pill" href="https://www.linkedin.com/in/h-ibad-shah-2457b5285/" target="_blank" rel="noopener noreferrer"><span class="contact-pill-dot"></span>LinkedIn Profile</a>
+          </div>
+        </div>
+
+        <div class="env-badge-box">
+          <div class="env-row"><span class="env-k">Legal Entity</span><span class="env-v">Ibad &amp; Company</span></div>
+          <div class="env-row"><span class="env-k">Primary Ledger</span><span class="env-v">IBAD_PL</span></div>
+          <div class="env-row"><span class="env-k">Operating Unit</span><span class="env-v">Ibad OU</span></div>
+          <div class="env-row"><span class="env-k">FA Corporate Book</span><span class="env-v">IBAD_FA_BOOK</span></div>
+          <div class="env-row"><span class="env-k">Instance User</span><span class="env-v">KBATCH03.IBAD</span></div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-num">5 Modules</span>
+          <span class="kpi-label">GL, AP, AR, CE &amp; Fixed Assets</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-num">10 Workflows</span>
+          <span class="kpi-label">Foundation Setup to Period Close</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-num">34 Screens</span>
+          <span class="kpi-label">Verified Forms &amp; Concurrent Reports</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-num">100% Audited</span>
+          <span class="kpi-label">Reconciled Subledger-to-GL Entries</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls-bar">
+    <div class="controls-inner">
+      <div class="filter-group" id="filterGroup">
+        <button class="filter-btn active" data-filter="ALL">All Workflows (10)</button>
+        <button class="filter-btn" data-filter="GL">General Ledger</button>
+        <button class="filter-btn" data-filter="AP">Payables</button>
+        <button class="filter-btn" data-filter="AR">Receivables</button>
+        <button class="filter-btn" data-filter="CE">Cash Mgmt</button>
+        <button class="filter-btn" data-filter="FA">Fixed Assets</button>
+      </div>
+
+      <div class="right-tools">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search asset, invoice, ledger..." />
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Switch Dark or Light Theme">
+          <span id="themeIcon">&#9728;</span>
+          <span id="themeLabel">Light Theme</span>
+        </button>
+        <button type="button" class="print-btn" onclick="window.print()">Export / Print PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="stats-strip">
+      <span id="visibleCount">Showing all 10 implementation &amp; transaction modules</span>
+      <span>Select any screenshot to inspect full-size Oracle EBS form or concurrent output</span>
+    </div>
+
+    <section class="profile-overview" id="aboutSummary" aria-label="Profile and Core Capabilities">
+      <div class="profile-grid">
+        <div>
+          <div class="profile-heading">About &amp; Role Positioning</div>
+          <p class="profile-bio">
+            Functional ERP &amp; Operations specialist bridging hands-on supply chain, inventory, and export documentation workflows with <strong>Oracle E-Business Suite R12 Financials</strong> (GL, AP, AR, CE, Fixed Assets) and <strong>Data Analytics</strong> for structured, audit-ready reporting.
+          </p>
+        </div>
+        <div>
+          <div class="profile-heading">Core Technical &amp; Domain Skills</div>
+          <div class="skills-matrix">
+            <span class="skill-badge">Oracle EBS R12 Financials</span>
+            <span class="skill-badge">General Ledger &amp; Recurring Journals</span>
+            <span class="skill-badge">Fixed Assets Lifecycle</span>
+            <span class="skill-badge">AP / AR / Cash Management</span>
+            <span class="skill-badge">Data Analytics &amp; Reporting</span>
+            <span class="skill-badge">Excel Data Tools &amp; Reconciliation</span>
+            <span class="skill-badge">Inventory &amp; Export Compliance</span>
+          </div>
+        </div>
+        <div>
+          <div class="profile-heading">What This Portfolio Demonstrates</div>
+          <ul class="focus-list">
+            <li>End-to-end COA, calendar, ledger, and subledger setups</li>
+            <li>Verified transaction lifecycles &amp; concurrent reports</li>
+            <li>Clean audit trails ready for technical &amp; ERP interviews</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="flow-strip" id="architectureFlow" aria-label="End-to-End ERP Architecture Flow">
+      <span class="flow-label">End-to-End Flow</span>
+      <div class="flow-chain">
+        <span class="flow-node">COA &amp; Calendar</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-node">Primary Ledger (IBAD_PL)</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-node">Subledgers (AP &bull; AR &bull; CE &bull; FA)</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-node">SLA &amp; GL Posting</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-node">Reconciliation &amp; Reports</span>
+      </div>
+    </section>
+
+    <div id="portfolioContainer"></div>
+  </main>
+
+  <footer>
+    <strong>Hafiz Muhammad Ibad</strong> — Oracle E-Business Suite (R12) Financials Implementation Portfolio • Ibad &amp; Company
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTopBtn" onclick="scrollToTop()" title="Back to Top" aria-label="Back to Top">&#8593;</button>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
+    <div class="lightbox-content">
+      <div class="lightbox-top">
+        <span class="lightbox-title" id="lbTitle">Screenshot Preview</span>
+        <div class="lightbox-actions">
+          <button type="button" class="lb-btn" onclick="navigateLightbox(-1)">&#8592; Prev</button>
+          <button type="button" class="lb-btn" onclick="navigateLightbox(1)">Next &#8594;</button>
+          <button type="button" class="lb-btn" onclick="closeLightbox()">Close &#10005;</button>
+        </div>
+      </div>
+      <div class="lightbox-img-box">
+        <img id="lbImage" src="" alt="Oracle EBS Screenshot" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const portfolioSteps = [
+      {
+        num: "01",
+        module: "GL",
+        moduleLabel: "General Ledger • Foundation",
+        status: "Configured",
+        title: "Chart of Accounts — Accounting Flexfield Segments",
+        sub: "Structure: IBAD_Segments • Enterprise Financial Architecture",
+        outcome: "Established a scalable multi-segment Chart of Accounts structure enabling granular departmental and natural account reporting.",
+        bullets: [
+          "Defined Key Flexfield segments (IBAD_Segments) with balancing, cost center, and natural account qualifiers.",
+          "Validated segment rules and cross-validation readiness for subledger accounting integration."
+        ],
+        pills: ["Structure: IBAD_Segments", "Key Flexfield", "Segment Qualifiers"],
+        shots: [
+          { file: "ScreenShoots/01-ibad-segments.png", label: "Key Flexfield Segments — IBAD_Segments" }
+        ]
+      },
+      {
+        num: "02",
+        module: "GL",
+        moduleLabel: "General Ledger • Foundation",
+        status: "Configured",
+        title: "Accounting Calendar & Fiscal Period Structure",
+        sub: "Calendar: IBAD_Calender • Period-End Governance",
+        outcome: "Configured fiscal accounting periods to enforce controlled journal posting, reconciliation cutoffs, and monthly reporting.",
+        bullets: [
+          "Built period definitions under IBAD_Calender covering active operational months and adjustment intervals.",
+          "Linked calendar controls to primary ledger open/close period workflows."
+        ],
+        pills: ["Calendar: IBAD_Calender", "Fiscal Periods", "Period Controls"],
+        shots: [
+          { file: "ScreenShoots/02-ibad-calender.png", label: "Accounting Calendar Setup — IBAD_Calender" }
+        ]
+      },
+      {
+        num: "03",
+        module: "GL",
+        moduleLabel: "General Ledger • Core Setup",
+        status: "Verified",
+        title: "Primary Ledger Setup & Journal Voucher Reporting",
+        sub: "Ibad & Company Primary Ledger (IBAD_PL) • Accounting Setup Manager",
+        outcome: "Completed end-to-end Primary Ledger setup in ASM, bound responsibility security profiles, and generated audit-ready voucher reports.",
+        bullets: [
+          "Configured Primary Ledger in Accounting Setup Manager linking Chart of Accounts, Calendar, Currency, and Subledger Accounting Method.",
+          "Assigned GL Data Access Set profile options to user responsibility and verified voucher report output."
+        ],
+        pills: ["Ledger: Ibad & Company Primary Ledger", "Accounting Setup Manager", "Profile Options", "Voucher Report"],
+        shots: [
+          { file: "ScreenShoots/03-gl-setup-asm.png", label: "Accounting Setup Manager — Primary Ledger" },
+          { file: "ScreenShoots/04-gl-responsibility-profile.png", label: "GL Responsibility & Profile Assignment" },
+          { file: "ScreenShoots/05-gl-voucher-report.png", label: "General Ledger Voucher Report" }
+        ]
+      },
+      {
+        num: "04",
+        module: "AP",
+        moduleLabel: "Accounts Payables • Configuration",
+        status: "Configured",
+        title: "Accounts Payables Module Configuration",
+        sub: "Operating Unit: Ibad OU • Ledger: IBAD_PL",
+        outcome: "Configured full Payables control parameters governing liability accounting, supplier numbering, invoice matching, and payment defaults.",
+        bullets: [
+          "Set Financials Options for liability, prepayment, and discount GL accounts alongside future period limits.",
+          "Defined Payables System Setup and Payables Options for Ibad Operating Unit."
+        ],
+        pills: ["Operating Unit: Ibad OU", "Financials Options", "Payables System Setup", "Payables Options"],
+        shots: [
+          { file: "ScreenShoots/06-ap-financials-options.png", label: "AP Financials Options" },
+          { file: "ScreenShoots/07-ap-system-setup.png", label: "Payables System Setup" },
+          { file: "ScreenShoots/08-ap-payables-options.png", label: "Payables Options" }
+        ]
+      },
+      {
+        num: "05",
+        module: "AR",
+        moduleLabel: "Accounts Receivable • Configuration",
+        status: "Configured",
+        title: "Accounts Receivable & Revenue Accounting Setup",
+        sub: "Operating Unit: Ibad OU • Transaction Type & Receipt Controls",
+        outcome: "Configured customer billing and collection rules mapping AR invoices directly to Receivable (1120) and Revenue (4100) GL accounts.",
+        bullets: [
+          "Created AR Transaction Type (Ibad Invoice) with default GL account distributions (Receivable 1120, Revenue 4100).",
+          "Configured Receipt Class and linked Remittance Bank account for customer payment clearing."
+        ],
+        pills: ["Transaction Type: Ibad Invoice", "Receivable: 1120", "Revenue: 4100", "Receipt Class & Remittance Bank"],
+        shots: [
+          { file: "ScreenShoots/09-ar-transaction-type.png", label: "AR Transaction Type — Ibad Invoice" },
+          { file: "ScreenShoots/10-ar-receipt-class.png", label: "AR Receipt Class Configuration" },
+          { file: "ScreenShoots/11-ar-remittance-bank.png", label: "Remittance Bank Account Linkage" }
+        ]
+      },
+      {
+        num: "06",
+        module: "CE",
+        moduleLabel: "Cash Management • Banking",
+        status: "Configured",
+        title: "Cash Management & Internal Bank Account Setup",
+        sub: "Legal Entity: Ibad & Company LE • Ibad Bank Limited (IBL)",
+        outcome: "Established internal bank hierarchy and payment documents to support multi-currency disbursements and bank reconciliation.",
+        bullets: [
+          "Created Bank and Branch structure (SMCHS branch under Ibad Bank Limited / IBL).",
+          "Configured Internal Bank Account (Ibad CO USD) and associated Payables Payment Documents."
+        ],
+        pills: ["Bank: Ibad Bank Limited (IBL)", "Branch: SMCHS", "Account: Ibad CO USD", "Payment Document"],
+        shots: [
+          { file: "ScreenShoots/12-ce-bank-branch.png", label: "Bank & Branch Setup — SMCHS (IBL)" },
+          { file: "ScreenShoots/13-ce-bank-account.png", label: "Internal Bank Account — Ibad CO USD" },
+          { file: "ScreenShoots/14-ce-payment-document.png", label: "Payables Payment Document Setup" }
+        ]
+      },
+      {
+        num: "07",
+        module: "FA",
+        moduleLabel: "Fixed Assets • Configuration",
+        status: "Configured",
+        title: "Fixed Assets Corporate Book & Category Controls",
+        sub: "Corporate Book: IBAD_FA_BOOK • Active Period: 01FEB26-27",
+        outcome: "Configured corporate depreciation book, fiscal calendar rules, asset categories, and prorate conventions for fixed asset accounting.",
+        bullets: [
+          "Defined Corporate Book Controls (IBAD_FA_BOOK) linked to IBAD_FA_CAL, IBAD_FY, and period 01FEB26-27.",
+          "Set up Asset Category (7-DELIEVERY TRUCK) and Prorate Conventions (IBAD_PRORA)."
+        ],
+        pills: ["Corporate Book: IBAD_FA_BOOK", "Calendar: IBAD_FA_CAL", "Category: 7-DELIEVERY TRUCK", "Prorate: IBAD_PRORA"],
+        shots: [
+          { file: "ScreenShoots/15-fa-book-controls.png", label: "Book Controls — IBAD_FA_BOOK" },
+          { file: "ScreenShoots/16-fa-asset-categories.png", label: "Asset Categories — 7-DELIEVERY TRUCK" },
+          { file: "ScreenShoots/17-fa-prorate-conventions.png", label: "Prorate Conventions — IBAD_PRORA" }
+        ]
+      },
+      {
+        num: "08",
+        module: "AP",
+        moduleLabel: "Accounts Payables • Procure-to-Pay",
+        status: "Accounted & Paid",
+        title: "Standard Invoice Creation & Quick Payment Settlement",
+        sub: "Invoice: IBAD-CO-INV-02 • Supplier: Ibad Test Supplier (#100014)",
+        outcome: "Executed full Procure-to-Pay financial cycle: invoice entry, line distribution, validation, subledger accounting, and quick payment settlement.",
+        bullets: [
+          "Entered and validated Standard Invoice IBAD-CO-INV-02 (1,000.00 USD) for Ibad Test Supplier (Site IBAD_GSK) with Accounted status confirmed.",
+          "Processed Quick payment settlement on 08-DEC-2026 (GL Date 09-DEC-2026) clearing supplier liability."
+        ],
+        pills: ["Invoice: IBAD-CO-INV-02", "Supplier: #100014 (IBAD_GSK)", "Amount: 1,000.00 USD", "Accounted: Yes", "Paid: 08-DEC-2026"],
+        shots: [
+          { file: "ScreenShoots/18-ap-invoice-general.png", label: "Invoices Workbench — IBAD-CO-INV-02" },
+          { file: "ScreenShoots/19-ap-invoice-lines.png", label: "Invoice Lines — Item & Distribution" },
+          { file: "ScreenShoots/20-ap-payments-workbench.png", label: "Payments Workbench — Quick Settlement" }
+        ]
+      },
+      {
+        num: "09",
+        module: "GL",
+        moduleLabel: "General Ledger • Automation",
+        status: "Posted (NOV & DEC)",
+        title: "Automated Recurring Journals Generation & Posting",
+        sub: "Batch: IBAD_REC_BATCH • Journal: IBAD_REC_JRNL (2,000.00 USD)",
+        outcome: "Automated monthly adjustment entries across NOV-26 and DEC-26 using formula-based recurring journals with clean concurrent execution reports.",
+        bullets: [
+          "Configured recurring batch IBAD_REC_BATCH and journal IBAD_REC_JRNL (Adjustment, USD) across formula accounts 5110, 4100, and 3100.",
+          "Generated and posted NOV-26 (Request ID 7511969) and DEC-26 (Request ID 7511750) at 2,000.00 USD Debit/Credit."
+        ],
+        pills: ["Batch: IBAD_REC_BATCH", "Journal: IBAD_REC_JRNL", "Accounts: 5110, 4100, 3100", "Amount: 2,000.00 USD", "Req: 7511969 & 7511750"],
+        shots: [
+          { file: "ScreenShoots/21-gl-recurring-formula.png", label: "Define Recurring Journal Formula" },
+          { file: "ScreenShoots/22-gl-recurring-lines.png", label: "Recurring Journal Formula Lines" },
+          { file: "ScreenShoots/23-gl-recurring-generate-nov26.png", label: "Generate Recurring Journals — NOV-26" },
+          { file: "ScreenShoots/24-gl-recurring-posted-nov26.png", label: "Enter Journals — NOV-26 Posted" },
+          { file: "ScreenShoots/25-gl-recurring-execution-report.png", label: "Execution Report — NOV-26 (Req 7511969)" },
+          { file: "ScreenShoots/26-gl-recurring-execution-report-dec26.png", label: "Execution Report — DEC-26 (Req 7511750)" }
+        ]
+      },
+      {
+        num: "10",
+        module: "FA",
+        moduleLabel: "Fixed Assets • Full Lifecycle",
+        status: "Processed & Closed",
+        title: "Asset Capitalization, Depreciation & Full Retirement",
+        sub: "Asset #118733 (IBAD DELIVERY TRUCK 01) • Book: IBAD_FA_BOOK",
+        outcome: "Managed complete asset lifecycle from capitalization (#220762) and transfer (#220763) through depreciation and full retirement (#220766) with Normal concurrent completion.",
+        bullets: [
+          "Capitalized Asset #118733 (100,000.00 USD, STL 5-year life, Prorate IBAD_PRORA) and verified financial inquiry balances in period 01FEB26-27.",
+          "Executed Depreciation run, processed Full Retirement (Ref #220766 on 28-FEB-2026, Gain/Loss <100,000.00>), and verified Calculate Gains and Losses (Request ID 7512010)."
+        ],
+        pills: ["Asset: #118733 (Delivery Truck 01)", "Cost: 100,000.00 USD (STL 5 Yrs)", "Addition #220762 • Transfer #220763", "Retirement #220766 (Processed)", "Request ID: 7512010"],
+        shots: [
+          { file: "ScreenShoots/27-fa-asset-workbench.png", label: "Assets Workbench — Asset #118733" },
+          { file: "ScreenShoots/28-fa-books-setup.png", label: "Books Form — IBAD_FA_BOOK Setup" },
+          { file: "ScreenShoots/29-fa-financial-inquiry.png", label: "View Financial Information — 118733" },
+          { file: "ScreenShoots/30-fa-run-depreciation.png", label: "Run Depreciation — Period 01FEB26-27" },
+          { file: "ScreenShoots/31-fa-transaction-history.png", label: "Transaction History (#220762, #220763, #220766)" },
+          { file: "ScreenShoots/32-fa-retirement-detail.png", label: "Full Retirement Detail — Ref #220766" },
+          { file: "ScreenShoots/33-fa-concurrent-request.png", label: "Concurrent Request — ID 7512010 (Normal)" },
+          { file: "ScreenShoots/34-fa-retirements-report.png", label: "Retirements Execution Report — 7512010" }
+        ]
+      }
+    ];
+
+    let currentFilter = "ALL";
+    let currentSearch = "";
+    let allFlatShots = [];
+    let currentLightboxIndex = 0;
+
+    function updateThemeToggleUI() {
+      const isLight = document.body.getAttribute("data-theme") === "light";
+      const iconEl = document.getElementById("themeIcon");
+      const labelEl = document.getElementById("themeLabel");
+      if (isLight) {
+        iconEl.innerHTML = "&#9790;";
+        labelEl.textContent = "Dark Theme";
+      } else {
+        iconEl.innerHTML = "&#9728;";
+        labelEl.textContent = "Light Theme";
+      }
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.getAttribute("data-theme") === "light";
+      if (isLight) {
+        document.body.removeAttribute("data-theme");
+        try { localStorage.setItem("ibad_portfolio_theme", "dark"); } catch (e) {}
+      } else {
+        document.body.setAttribute("data-theme", "light");
+        try { localStorage.setItem("ibad_portfolio_theme", "light"); } catch (e) {}
+      }
+      updateThemeToggleUI();
+    }
+
+    (function initSavedTheme() {
+      try {
+        const saved = localStorage.getItem("ibad_portfolio_theme");
+        if (saved === "light") {
+          document.body.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+      updateThemeToggleUI();
+    })();
+
+    function renderPortfolio() {
+      const container = document.getElementById("portfolioContainer");
+      const countEl = document.getElementById("visibleCount");
+      container.innerHTML = "";
+      allFlatShots = [];
+
+      const filtered = portfolioSteps.filter(step => {
+        const matchesModule = currentFilter === "ALL" || step.module === currentFilter;
+        const haystack = (
+          step.title + " " +
+          step.sub + " " +
+          step.outcome + " " +
+          step.bullets.join(" ") + " " +
+          step.pills.join(" ")
+        ).toLowerCase();
+        const matchesSearch = haystack.includes(currentSearch.toLowerCase());
+        return matchesModule && matchesSearch;
+      });
+
+      countEl.textContent = `Showing ${filtered.length} of ${portfolioSteps.length} Oracle EBS modules`;
+
+      filtered.forEach(step => {
+        const card = document.createElement("section");
+        card.className = "step-card";
+
+        const shotsHtml = step.shots.map(shot => {
+          const shotIndex = allFlatShots.length;
+          allFlatShots.push({
+            file: shot.file,
+            title: `Step ${step.num} — ${shot.label}`
+          });
+
+          return `
+            <div class="shot-card" onclick="openLightbox(${shotIndex})">
+              <div class="shot-thumb-wrap">
+                <img src="${shot.file}" alt="${shot.label}" loading="lazy" />
+                <span class="zoom-hint">Click to Zoom</span>
+              </div>
+              <div class="shot-caption">
+                <span class="shot-label">${shot.label}</span>
+                <span class="shot-file">${shot.file.replace("ScreenShoots/", "")}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const bulletsHtml = step.bullets.map(b => `<li>${b}</li>`).join("");
+        const pillsHtml = step.pills.map(p => `<span class="pill">${p}</span>`).join("");
+
+        card.innerHTML = `
+          <div class="step-header">
+            <div class="step-title-wrap">
+              <span class="step-num">${step.num}</span>
+              <div>
+                <h2 class="step-title">${step.title}</h2>
+                <div class="step-sub">${step.sub}</div>
+              </div>
+            </div>
+            <div class="header-badges">
+              <span class="status-tag">&#10003; ${step.status}</span>
+              <span class="module-tag">${step.moduleLabel}</span>
+            </div>
+          </div>
+          <div class="step-body">
+            <div class="outcome-banner"><strong>Key Outcome:</strong> ${step.outcome}</div>
+            <ul class="deliverables-list">${bulletsHtml}</ul>
+            <div class="highlights">${pillsHtml}</div>
+            <div class="shots-grid">${shotsHtml}</div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function openLightbox(index) {
+      if (!allFlatShots[index]) return;
+      currentLightboxIndex = index;
+      const item = allFlatShots[index];
+      document.getElementById("lbTitle").textContent = item.title;
+      document.getElementById("lbImage").src = item.file;
+      document.getElementById("lbImage").alt = item.title;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function closeLightboxOnBg(event) {
+      if (event.target.id === "lightbox") {
+        closeLightbox();
+      }
+    }
+
+    function navigateLightbox(direction) {
+      if (!allFlatShots.length) return;
+      currentLightboxIndex = (currentLightboxIndex + direction + allFlatShots.length) % allFlatShots.length;
+      openLightbox(currentLightboxIndex);
+    }
+
+    document.querySelectorAll("#filterGroup .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filterGroup .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter");
+        renderPortfolio();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      currentSearch = e.target.value.trim();
+      renderPortfolio();
+    });
+
+    document.addEventListener("keydown", e => {
+      const lbOpen = document.getElementById("lightbox").classList.contains("open");
+      if (!lbOpen) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") navigateLightbox(-1);
+      if (e.key === "ArrowRight") navigateLightbox(1);
+    });
+
+    renderPortfolio();
+
+    function updateScrollUI() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      const bar = document.getElementById("scrollProgress");
+      const btn = document.getElementById("backToTopBtn");
+      if (bar) bar.style.width = pct + "%";
+      if (btn) btn.classList.toggle("visible", scrollTop > 380);
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+
+    function bindShotTilt() {
+      document.querySelectorAll(".shot-card").forEach(card => {
+        card.addEventListener("mousemove", e => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `translateY(-5px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+
+    function bindButtonRipples() {
+      document.querySelectorAll("button, .contact-pill").forEach(btn => {
+        if (btn.dataset.rippleBound) return;
+        btn.dataset.rippleBound = "1";
+        btn.addEventListener("click", e => {
+          const rect = btn.getBoundingClientRect();
+          const ripple = document.createElement("span");
+          ripple.className = "btn-ripple";
+          const size = Math.max(rect.width, rect.height);
+          ripple.style.width = ripple.style.height = size + "px";
+          ripple.style.left = (e.clientX - rect.left - size / 2) + "px";
+          ripple.style.top = (e.clientY - rect.top - size / 2) + "px";
+          btn.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 580);
+        });
+      });
+    }
+
+    function bindCardSpotlight() {
+      document.querySelectorAll("#portfolioContainer .step-card").forEach((card, idx) => {
+        card.style.animationDelay = Math.min(idx * 45, 270) + "ms";
+        card.classList.add("anim-in");
+        card.addEventListener("mousemove", e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+          card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+        });
+      });
+    }
+
+    const origRenderPortfolio = renderPortfolio;
+    renderPortfolio = function() {
+      origRenderPortfolio();
+      bindCardSpotlight();
+      updateScrollUI();
+    };
+
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    window.addEventListener("resize", updateScrollUI, { passive: true });
+    bindCardSpotlight();
+    bindShotTilt();
+    bindButtonRipples();
+    updateScrollUI();
+  </script>
+</body>
+</html>
